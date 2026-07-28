@@ -1,7 +1,9 @@
 /* ============================================================
    style.css - Sistema de Orçamentos Roberto Funilaria
+   Versão 2.0 - 100% Responsivo
    ============================================================ */
 
+/* ===== RESET E BASE ===== */
 * {
     margin: 0;
     padding: 0;
@@ -12,21 +14,22 @@
 body {
     background: #f0f2f5;
     min-height: 100vh;
+    padding: 10px;
 }
 
 /* ===== APP CONTAINER ===== */
 .app-container {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 20px;
+    padding: 10px 15px;
 }
 
 /* ===== HEADER ===== */
 .main-header {
     background: linear-gradient(135deg, #1a3c2a 0%, #2d5a3d 100%);
     border-radius: 12px;
-    padding: 20px 30px;
-    margin-bottom: 30px;
+    padding: 15px 20px;
+    margin-bottom: 20px;
     box-shadow: 0 4px 15px rgba(26, 60, 42, 0.3);
 }
 
@@ -35,18 +38,18 @@ body {
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 15px;
+    gap: 10px;
 }
 
 .logo-area {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 12px;
 }
 
 .logo-img {
-    width: 60px;
-    height: 60px;
+    width: 50px;
+    height: 50px;
     border-radius: 50%;
     border: 3px solid #fff;
     object-fit: cover;
@@ -54,46 +57,47 @@ body {
 
 .logo-area h1 {
     color: #fff;
-    font-size: 28px;
+    font-size: 22px;
     font-weight: 800;
-    letter-spacing: 2px;
+    letter-spacing: 1px;
     line-height: 1;
 }
 
 .logo-area span {
     color: #a8d5b8;
-    font-size: 14px;
+    font-size: 12px;
     font-weight: 500;
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 0.5px;
 }
 
 .header-info {
     color: #fff;
     display: flex;
-    gap: 25px;
-    font-size: 14px;
+    gap: 15px;
+    font-size: 13px;
     background: rgba(255,255,255,0.1);
-    padding: 10px 20px;
+    padding: 8px 15px;
     border-radius: 30px;
+    flex-wrap: wrap;
 }
 
 /* ===== SEARCH BAR ===== */
 .search-bar {
     display: flex;
-    gap: 15px;
-    margin-bottom: 25px;
+    gap: 10px;
+    margin-bottom: 20px;
     flex-wrap: wrap;
 }
 
 .search-input {
     flex: 1;
-    padding: 12px 20px;
+    padding: 10px 18px;
     border: 2px solid #dce3e0;
     border-radius: 30px;
-    font-size: 15px;
+    font-size: 14px;
     transition: 0.3s;
-    min-width: 200px;
+    min-width: 150px;
 }
 
 .search-input:focus {
@@ -104,16 +108,17 @@ body {
 
 /* ===== BUTTONS ===== */
 .btn {
-    padding: 12px 25px;
+    padding: 10px 20px;
     border: none;
     border-radius: 30px;
     font-weight: 600;
-    font-size: 14px;
+    font-size: 13px;
     cursor: pointer;
     transition: 0.3s;
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
+    white-space: nowrap;
 }
 
 .btn-primary {
@@ -163,73 +168,23 @@ body {
     background: #a93226;
 }
 
-/* ===== TABELA ===== */
-.table-container {
-    background: #fff;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
-    margin-bottom: 25px;
+.btn-excel {
+    background: #1a3c2a;
+    color: #fff;
 }
 
-.orcamentos-table {
-    width: 100%;
-    border-collapse: collapse;
+.btn-excel:hover {
+    background: #0f2a1e;
 }
 
-.orcamentos-table th {
-    background: #f8faf9;
-    color: #1a3c2a;
-    font-weight: 600;
-    font-size: 13px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    padding: 15px 20px;
-    text-align: left;
-    border-bottom: 2px solid #e8edea;
+.btn-outline {
+    background: transparent;
+    border: 2px solid #a0b8ab;
+    color: #1a2a22;
 }
 
-.orcamentos-table td {
-    padding: 14px 20px;
-    border-bottom: 1px solid #f0f2f1;
-    color: #2d3e35;
-}
-
-.orcamentos-table tr:hover {
-    background: #f8faf9;
-}
-
-.status-badge {
-    display: inline-block;
-    padding: 4px 14px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 600;
-}
-
-.status-aberto {
-    background: #e8f5e9;
-    color: #2e7d32;
-}
-
-.status-finalizado {
-    background: #e3f2fd;
-    color: #1565c0;
-}
-
-.status-cancelado {
-    background: #fce4ec;
-    color: #c62828;
-}
-
-.action-btns {
-    display: flex;
-    gap: 8px;
-}
-
-.action-btns .btn {
-    padding: 6px 14px;
-    font-size: 12px;
+.btn-outline:hover {
+    background: #eef3f0;
 }
 
 .btn-view {
@@ -259,16 +214,100 @@ body {
     background: #f8bbd0;
 }
 
+/* ===== TABELA ===== */
+.table-container {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.orcamentos-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+.orcamentos-table th {
+    background: #f8faf9;
+    color: #1a3c2a;
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 2px solid #e8edea;
+    white-space: nowrap;
+}
+
+.orcamentos-table td {
+    padding: 10px 15px;
+    border-bottom: 1px solid #f0f2f1;
+    color: #2d3e35;
+    font-size: 13px;
+}
+
+.orcamentos-table tr:hover {
+    background: #f8faf9;
+}
+
+.orcamentos-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* ===== STATUS BADGE ===== */
+.status-badge {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-aberto {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.status-finalizado {
+    background: #e3f2fd;
+    color: #1565c0;
+}
+
+.status-cancelado {
+    background: #fce4ec;
+    color: #c62828;
+}
+
+/* ===== ACTION BUTTONS ===== */
+.action-btns {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.action-btns .btn {
+    padding: 5px 12px;
+    font-size: 12px;
+    min-width: 32px;
+    justify-content: center;
+}
+
 /* ===== STATS ===== */
 .stats {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
 }
 
 .stat-item {
     background: #fff;
-    padding: 20px;
+    padding: 15px 20px;
     border-radius: 12px;
     box-shadow: 0 2px 10px rgba(0,0,0,0.08);
     text-align: center;
@@ -276,14 +315,14 @@ body {
 
 .stat-label {
     display: block;
-    font-size: 13px;
+    font-size: 12px;
     color: #7a8f86;
     font-weight: 500;
-    margin-bottom: 5px;
+    margin-bottom: 3px;
 }
 
 .stat-value {
-    font-size: 28px;
+    font-size: 24px;
     font-weight: 700;
     color: #1a3c2a;
 }
@@ -299,7 +338,7 @@ body {
     background: rgba(0,0,0,0.5);
     z-index: 1000;
     overflow-y: auto;
-    padding: 20px;
+    padding: 15px;
 }
 
 .modal.active {
@@ -313,14 +352,14 @@ body {
     border-radius: 16px;
     max-width: 900px;
     width: 100%;
-    max-height: 90vh;
+    max-height: 95vh;
     overflow-y: auto;
     animation: slideIn 0.3s ease;
 }
 
 @keyframes slideIn {
     from {
-        transform: translateY(-30px);
+        transform: translateY(-20px);
         opacity: 0;
     }
     to {
@@ -333,24 +372,26 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 20px 30px;
+    padding: 15px 20px;
     border-bottom: 2px solid #e8edea;
     background: #f8faf9;
     border-radius: 16px 16px 0 0;
+    flex-wrap: wrap;
+    gap: 10px;
 }
 
 .modal-header h2 {
     color: #1a3c2a;
-    font-size: 24px;
+    font-size: 20px;
 }
 
 .modal-close {
     background: none;
     border: none;
-    font-size: 28px;
+    font-size: 26px;
     color: #7a8f86;
     cursor: pointer;
-    padding: 0 10px;
+    padding: 0 8px;
     transition: 0.3s;
 }
 
@@ -360,45 +401,47 @@ body {
 }
 
 .modal-body {
-    padding: 30px;
+    padding: 20px;
 }
 
 .modal-footer {
-    padding: 20px 30px;
+    padding: 15px 20px;
     border-top: 2px solid #e8edea;
     display: flex;
     justify-content: flex-end;
-    gap: 12px;
+    gap: 10px;
     background: #f8faf9;
     border-radius: 0 0 16px 16px;
+    flex-wrap: wrap;
 }
 
 /* ===== FORMULÁRIO ===== */
 .form-row {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 15px;
-    margin-bottom: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 15px;
 }
 
 .form-group {
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 4px;
 }
 
 .form-group label {
     font-weight: 600;
-    font-size: 13px;
+    font-size: 12px;
     color: #1a3c2a;
 }
 
 .form-control {
-    padding: 10px 14px;
+    padding: 8px 12px;
     border: 2px solid #dce3e0;
     border-radius: 8px;
-    font-size: 14px;
+    font-size: 13px;
     transition: 0.3s;
+    width: 100%;
 }
 
 .form-control:focus {
@@ -412,46 +455,47 @@ body {
 }
 
 .form-section {
-    margin: 25px 0;
+    margin: 20px 0;
 }
 
 .form-section h3 {
     color: #1a3c2a;
-    margin-bottom: 15px;
-    font-size: 18px;
+    margin-bottom: 12px;
+    font-size: 17px;
 }
 
 /* ===== TABELA DE SERVIÇOS NO FORM ===== */
 .servicos-container {
     border: 2px solid #e8edea;
     border-radius: 10px;
-    padding: 15px;
+    padding: 12px;
+    overflow-x: auto;
 }
 
 .servicos-table {
     width: 100%;
     border-collapse: collapse;
-    margin-bottom: 15px;
+    min-width: 400px;
 }
 
 .servicos-table th {
     background: #f8faf9;
     color: #1a3c2a;
     font-weight: 600;
-    font-size: 12px;
+    font-size: 11px;
     text-transform: uppercase;
-    padding: 10px;
+    padding: 8px 10px;
     text-align: left;
 }
 
 .servicos-table td {
-    padding: 8px 10px;
+    padding: 6px 10px;
     border-bottom: 1px solid #f0f2f1;
 }
 
 .servicos-table .input-servico {
     width: 100%;
-    padding: 8px 10px;
+    padding: 6px 10px;
     border: 1px solid #dce3e0;
     border-radius: 6px;
     font-size: 13px;
@@ -464,7 +508,7 @@ body {
 
 .servicos-table .input-qtd,
 .servicos-table .input-valor {
-    width: 80px;
+    width: 70px;
     text-align: center;
 }
 
@@ -472,12 +516,15 @@ body {
     background: #fce4ec;
     border: none;
     border-radius: 50%;
-    width: 28px;
-    height: 28px;
+    width: 26px;
+    height: 26px;
     color: #c62828;
     font-weight: 700;
     cursor: pointer;
     transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .servicos-table .remove-servico:hover {
@@ -489,72 +536,323 @@ body {
 .totais-form {
     display: flex;
     justify-content: flex-end;
-    gap: 40px;
-    padding: 15px 20px;
+    gap: 30px;
+    padding: 12px 18px;
     background: #f8faf9;
     border-radius: 10px;
-    margin-top: 20px;
+    margin-top: 15px;
+    flex-wrap: wrap;
 }
 
 .totais-form .total-item {
     display: flex;
-    gap: 10px;
-    font-size: 16px;
+    gap: 8px;
+    font-size: 14px;
 }
 
 .totais-form .total-item strong {
     color: #1a3c2a;
-    font-size: 20px;
+    font-size: 18px;
 }
 
 /* ===== RESPONSIVO ===== */
-@media (max-width: 768px) {
+
+/* Tablets e telas médias */
+@media (max-width: 992px) {
+    .app-container {
+        padding: 5px 10px;
+    }
+    
     .header-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    
+    .logo-area {
         flex-direction: column;
         text-align: center;
     }
     
     .header-info {
-        flex-wrap: wrap;
         justify-content: center;
+        font-size: 12px;
+        padding: 6px 12px;
+    }
+    
+    .stats {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    }
+}
+
+/* Celulares */
+@media (max-width: 768px) {
+    body {
+        padding: 5px;
+    }
+    
+    .app-container {
+        padding: 5px;
+    }
+    
+    .main-header {
+        padding: 12px 15px;
+        border-radius: 10px;
+    }
+    
+    .logo-img {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .logo-area h1 {
+        font-size: 18px;
+    }
+    
+    .logo-area span {
+        font-size: 10px;
     }
     
     .search-bar {
         flex-direction: column;
     }
     
-    .orcamentos-table {
+    .search-input {
+        width: 100%;
         font-size: 13px;
+        padding: 8px 14px;
+    }
+    
+    .btn {
+        padding: 8px 16px;
+        font-size: 12px;
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .btn-group {
+        width: 100%;
+    }
+    
+    .btn-group .btn {
+        flex: 1;
+    }
+    
+    /* Tabela responsiva */
+    .table-container {
+        border-radius: 8px;
+        margin: 0 -5px;
+    }
+    
+    .orcamentos-table {
+        font-size: 12px;
+        min-width: 500px;
     }
     
     .orcamentos-table th,
     .orcamentos-table td {
-        padding: 10px 12px;
+        padding: 8px 10px;
     }
     
-    .action-btns {
-        flex-direction: column;
+    .orcamentos-table th {
+        font-size: 10px;
+    }
+    
+    .orcamentos-table td {
+        font-size: 12px;
+    }
+    
+    .action-btns .btn {
+        padding: 4px 8px;
+        font-size: 10px;
+        min-width: 28px;
+    }
+    
+    .status-badge {
+        font-size: 10px;
+        padding: 2px 10px;
+    }
+    
+    .stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+    
+    .stat-item {
+        padding: 12px 15px;
+    }
+    
+    .stat-value {
+        font-size: 20px;
+    }
+    
+    /* Modal */
+    .modal {
+        padding: 10px;
     }
     
     .modal-content {
-        margin: 10px;
+        border-radius: 12px;
+        max-height: 98vh;
+    }
+    
+    .modal-header {
+        padding: 12px 15px;
+    }
+    
+    .modal-header h2 {
+        font-size: 17px;
     }
     
     .modal-body {
         padding: 15px;
     }
     
+    .modal-footer {
+        padding: 12px 15px;
+        flex-direction: column;
+    }
+    
+    .modal-footer .btn {
+        width: 100%;
+    }
+    
+    /* Formulário */
     .form-row {
         grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    
+    .form-control {
+        font-size: 14px; /* Evita zoom no iOS */
+        padding: 10px 12px;
+    }
+    
+    .servicos-container {
+        padding: 8px;
+        margin: 0 -5px;
+    }
+    
+    .servicos-table {
+        min-width: 350px;
+        font-size: 12px;
+    }
+    
+    .servicos-table th,
+    .servicos-table td {
+        padding: 5px 8px;
+    }
+    
+    .servicos-table .input-qtd,
+    .servicos-table .input-valor {
+        width: 55px;
     }
     
     .totais-form {
         flex-direction: column;
-        gap: 10px;
         align-items: flex-end;
+        gap: 8px;
+        padding: 10px 15px;
+    }
+    
+    .totais-form .total-item {
+        font-size: 13px;
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    .totais-form .total-item strong {
+        font-size: 16px;
+    }
+}
+
+/* Celulares muito pequenos */
+@media (max-width: 480px) {
+    .header-info {
+        font-size: 11px;
+        padding: 4px 10px;
+        gap: 8px;
+    }
+    
+    .logo-img {
+        width: 35px;
+        height: 35px;
+    }
+    
+    .logo-area h1 {
+        font-size: 16px;
     }
     
     .stats {
         grid-template-columns: 1fr;
+    }
+    
+    .orcamentos-table {
+        min-width: 420px;
+        font-size: 11px;
+    }
+    
+    .orcamentos-table th,
+    .orcamentos-table td {
+        padding: 6px 8px;
+    }
+    
+    .action-btns {
+        flex-direction: column;
+        gap: 3px;
+    }
+    
+    .action-btns .btn {
+        padding: 3px 6px;
+        font-size: 10px;
+        min-width: 24px;
+    }
+}
+
+/* ===== SCROLLBAR ESTILIZADA ===== */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f0f2f5;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #1a3c2a;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #0f2a1e;
+}
+
+/* ===== UTILITÁRIOS ===== */
+.text-center {
+    text-align: center;
+}
+
+.mt-10 {
+    margin-top: 10px;
+}
+
+.mb-10 {
+    margin-bottom: 10px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ===== TOUCH MELHORIAS ===== */
+@media (hover: none) {
+    .btn:hover {
+        transform: none !important;
+    }
+    
+    .btn:active {
+        transform: scale(0.95);
     }
 }
