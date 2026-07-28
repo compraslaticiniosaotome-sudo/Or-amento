@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roberto Funilaria - Sistema de Orçamentos</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Bibliotecas para PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- HEADER -->
+        <header class="main-header">
+            <div class="header-content">
+                <div class="logo-area">
+                    <img src="img/logo.jpeg" alt="Roberto Funilaria" class="logo-img" id="logoImg">
+                    <div>
+                        <h1>ROBERTO</h1>
+                        <span>Funilaria e Pintura</span>
+                    </div>
+                </div>
+                <div class="header-info">
+                    <span>📞 (32) 99907-9860</span>
+                    <span>📍 Coronel Pacheco</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="main-content">
+            <!-- Barra de Pesquisa -->
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="🔍 Pesquisar cliente ou orçamento..." class="search-input">
+                <button class="btn btn-primary" id="btnNovoOrcamento">+ Novo Orçamento</button>
+            </div>
+
+            <!-- Tabela de Orçamentos -->
+            <div class="table-container">
+                <table class="orcamentos-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Cliente</th>
+                            <th>Telefone</th>
+                            <th>Data</th>
+                            <th>Valor</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orcamentosList">
+                        <!-- Gerado via JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Estatísticas -->
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-label">Total de Orçamentos</span>
+                    <span class="stat-value" id="totalOrcamentos">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Clientes Ativos</span>
+                    <span class="stat-value" id="totalClientes">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Valor Total</span>
+                    <span class="stat-value" id="valorTotalGeral">R$ 0,00</span>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL ORÇAMENTO -->
+    <div class="modal" id="modalOrcamento">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Novo Orçamento</h2>
+                <button class="modal-close" id="modalClose">✕</button>
+            </div>
+            <div class="modal-body">
+                <!-- Formulário do Orçamento -->
+                <div id="orcamentoForm">
+                    <!-- Dados do Cliente -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Cliente *</label>
+                            <select id="selectCliente" class="form-control">
+                                <option value="">Selecione um cliente</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Data</label>
+                            <input type="date" id="formData" class="form-control">
+                        </div>
+                    </div>
+
+                    <!-- Dados do Cliente (novo) -->
+                    <div class="form-row" id="novoClienteFields" style="display:none;">
+                        <div class="form-group">
+                            <label>Nome do Cliente *</label>
+                            <input type="text" id="formClienteNome" class="form-control" placeholder="Nome completo">
+                        </div>
+                        <div class="form-group">
+                            <label>Telefone</label>
+                            <input type="text" id="formClienteTel" class="form-control" placeholder="(00) 00000-0000">
+                        </div>
+                        <div class="form-group">
+                            <label>Endereço</label>
+                            <input type="text" id="formClienteEndereco" class="form-control" placeholder="Endereço">
+                        </div>
+                        <div class="form-group">
+                            <label>CNPJ/CPF</label>
+                            <input type="text" id="formClienteCnpj" class="form-control" placeholder="CNPJ/CPF">
+                        </div>
+                    </div>
+
+                    <!-- Serviços -->
+                    <div class="form-section">
+                        <h3>Serviços</h3>
+                        <div class="servicos-container">
+                            <table class="servicos-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width:50%">Descrição</th>
+                                        <th style="width:20%">Qtde</th>
+                                        <th style="width:25%">Valor Unit.</th>
+                                        <th style="width:5%"></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="formServicosBody">
+                                    <!-- Gerado via JS -->
+                                </tbody>
+                            </table>
+                            <button class="btn btn-secondary" id="addServicoBtn">+ Adicionar Serviço</button>
+                        </div>
+                    </div>
+
+                    <!-- Totais -->
+                    <div class="totais-form">
+                        <div class="total-item">
+                            <span>Subtotal:</span>
+                            <strong id="formSubtotal">R$ 0,00</strong>
+                        </div>
+                        <div class="total-item">
+                            <span>Total:</span>
+                            <strong id="formTotal">R$ 0,00</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="btnCancelar">Cancelar</button>
+                <button class="btn btn-success" id="btnSalvarOrcamento">💾 Salvar Orçamento</button>
+                <button class="btn btn-pdf" id="btnGerarPDF" style="display:none;">📄 Gerar PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
