@@ -1,5 +1,6 @@
 // ============================================================
 // script.js - Sistema de Orçamentos com LocalStorage
+// Versão 2.0 - Com Veículo e Placa
 // ============================================================
 
 (function() {
@@ -35,6 +36,8 @@
     // Formulário
     const selectCliente = document.getElementById('selectCliente');
     const formData = document.getElementById('formData');
+    const formVeiculo = document.getElementById('formVeiculo');
+    const formPlaca = document.getElementById('formPlaca');
     const formClienteNome = document.getElementById('formClienteNome');
     const formClienteTel = document.getElementById('formClienteTel');
     const formClienteEndereco = document.getElementById('formClienteEndereco');
@@ -64,13 +67,11 @@
             
             img.onerror = function() {
                 console.warn('Logo não encontrada, usando fallback');
-                // Criar logo fallback com "R"
                 const canvas = document.createElement('canvas');
                 canvas.width = 200;
                 canvas.height = 200;
                 const ctx = canvas.getContext('2d');
                 
-                // Fundo circular
                 const gradient = ctx.createRadialGradient(100, 100, 0, 100, 100, 100);
                 gradient.addColorStop(0, '#2d5a3d');
                 gradient.addColorStop(1, '#1a3c2a');
@@ -82,7 +83,6 @@
                 ctx.lineWidth = 4;
                 ctx.stroke();
                 
-                // Texto "R"
                 ctx.fillStyle = '#ffffff';
                 ctx.font = 'bold 90px Arial';
                 ctx.textAlign = 'center';
@@ -116,6 +116,8 @@
                     {
                         id: 1,
                         clienteId: 1,
+                        veiculo: 'Fiat Uno',
+                        placa: 'ABC-1234',
                         data: '2026-07-28',
                         servicos: [
                             { descricao: 'PINTURA TETO', qtde: 1, valor: 200 },
@@ -208,8 +210,12 @@
             orcamentos = orcamentos.filter(o => {
                 const cliente = db.clientes.find(c => c.id === o.clienteId);
                 const nomeCliente = cliente ? cliente.nome.toLowerCase() : '';
+                const veiculo = (o.veiculo || '').toLowerCase();
+                const placa = (o.placa || '').toLowerCase();
                 return nomeCliente.includes(filtroLower) || 
                        o.id.toString().includes(filtroLower) ||
+                       veiculo.includes(filtroLower) ||
+                       placa.includes(filtroLower) ||
                        (cliente && cliente.telefone && cliente.telefone.includes(filtro));
             });
         }
@@ -217,7 +223,7 @@
         if (orcamentos.length === 0) {
             orcamentosList.innerHTML = `
                 <tr>
-                    <td colspan="7" style="text-align: center; padding: 40px; color: #7a8f86;">
+                    <td colspan="8" style="text-align: center; padding: 40px; color: #7a8f86;">
                         <div style="font-size: 48px; margin-bottom: 10px;">📋</div>
                         <div>Nenhum orçamento encontrado</div>
                         <div style="font-size: 14px; margin-top: 5px;">Clique em "Novo Orçamento" para começar</div>
@@ -231,7 +237,8 @@
                     <tr>
                         <td><strong>#${o.id}</strong></td>
                         <td>${getClienteNome(o.clienteId)}</td>
-                        <td>${getClienteTelefone(o.clienteId)}</td>
+                        <td>${o.veiculo || '-'}</td>
+                        <td><strong>${o.placa || '-'}</strong></td>
                         <td>${formatDate(o.data)}</td>
                         <td><strong>${formatCurrency(total)}</strong></td>
                         <td>${getStatusBadge(o.status)}</td>
@@ -292,6 +299,8 @@
     function limparFormulario() {
         formServicosBody.innerHTML = '';
         formData.value = new Date().toISOString().slice(0, 10);
+        formVeiculo.value = '';
+        formPlaca.value = '';
         formSubtotal.textContent = 'R$ 0,00';
         formTotal.textContent = 'R$ 0,00';
         selectCliente.value = '';
@@ -367,6 +376,15 @@
         }
     });
 
+    // Máscara para placa
+    formPlaca.addEventListener('input', function() {
+        let valor = this.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+        if (valor.length > 3) {
+            valor = valor.substring(0, 3) + '-' + valor.substring(3, 7);
+        }
+        this.value = valor;
+    });
+
     addServicoBtn.addEventListener('click', function() {
         adicionarLinhaServico();
     });
@@ -375,10 +393,24 @@
     btnSalvarOrcamento.addEventListener('click', function() {
         let clienteId = parseInt(selectCliente.value);
         let clienteNome = formClienteNome.value.trim();
+        let veiculo = formVeiculo.value.trim();
+        let placa = formPlaca.value.trim().toUpperCase();
         
         if (!clienteNome) {
             alert('Por favor, informe o nome do cliente.');
             formClienteNome.focus();
+            return;
+        }
+
+        if (!veiculo) {
+            alert('Por favor, informe o veículo.');
+            formVeiculo.focus();
+            return;
+        }
+
+        if (!placa) {
+            alert('Por favor, informe a placa do veículo.');
+            formPlaca.focus();
             return;
         }
 
@@ -425,6 +457,8 @@
                 db.orcamentos[index] = {
                     ...db.orcamentos[index],
                     clienteId: clienteId,
+                    veiculo: veiculo,
+                    placa: placa,
                     data: formData.value,
                     servicos: servicos,
                     status: 'aberto'
@@ -434,6 +468,8 @@
             db.orcamentos.push({
                 id: window.nextOrcamentoId++,
                 clienteId: clienteId,
+                veiculo: veiculo,
+                placa: placa,
                 data: formData.value,
                 servicos: servicos,
                 status: 'aberto'
@@ -465,6 +501,8 @@
                 <div style="background: #f8faf9; padding: 15px; border-radius: 10px; margin-bottom: 20px;">
                     <p><strong>Orçamento #${orcamento.id}</strong></p>
                     <p><strong>Cliente:</strong> ${cliente ? cliente.nome : 'N/A'}</p>
+                    <p><strong>Veículo:</strong> ${orcamento.veiculo || '-'}</p>
+                    <p><strong>Placa:</strong> ${orcamento.placa || '-'}</p>
                     <p><strong>Data:</strong> ${formatDate(orcamento.data)}</p>
                     <p><strong>Telefone:</strong> ${cliente ? cliente.telefone : '-'}</p>
                 </div>
@@ -535,6 +573,8 @@
         };
         
         formData.value = orcamento.data;
+        formVeiculo.value = orcamento.veiculo || '';
+        formPlaca.value = orcamento.placa || '';
         selectCliente.value = orcamento.clienteId;
         
         const cliente = db.clientes.find(c => c.id === orcamento.clienteId);
@@ -567,7 +607,7 @@
         renderLista(searchInput.value);
     }
 
-    // ===== GERAR PDF PROFISSIONAL COM LOGO EM BASE64 =====
+    // ===== GERAR PDF PROFISSIONAL =====
     function gerarPDF(id) {
         const orcamento = db.orcamentos.find(o => o.id === id);
         if (!orcamento) {
@@ -577,11 +617,8 @@
         
         const cliente = getCliente(orcamento.clienteId);
         const total = calcularTotal(orcamento.servicos);
-        
-        // Usar a logo em base64 (já carregada)
         const logoImg = logoBase64 || '';
         
-        // Criar container para o PDF
         const container = document.createElement('div');
         container.id = 'pdf-content';
         container.style.cssText = `
@@ -596,12 +633,10 @@
             box-shadow: 0 0 20px rgba(0,0,0,0.1);
         `;
         
-        // Construir o HTML do PDF com a logo em base64
         container.innerHTML = `
             <!-- CABEÇALHO COM LOGO -->
             <div style="border-bottom: 4px solid #1a3c2a; padding-bottom: 20px; margin-bottom: 25px; display: flex; align-items: center; gap: 20px; position: relative;">
                 <div style="position: absolute; bottom: -4px; left: 0; width: 150px; height: 4px; background: #2d5a3d;"></div>
-                <!-- LOGO EM BASE64 -->
                 <img src="${logoImg}" alt="Roberto Funilaria" 
                      style="width: 80px; height: 80px; border-radius: 50%; border: 3px solid #1a3c2a; object-fit: cover; flex-shrink: 0; background: #ffffff;">
                 <div>
@@ -617,13 +652,15 @@
                 </div>
             </div>
             
-            <!-- INFORMAÇÕES DO CLIENTE -->
+            <!-- INFORMAÇÕES DO CLIENTE E VEÍCULO -->
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; background: #f8faf9; padding: 20px 25px; border-radius: 12px; margin-bottom: 25px; border-left: 5px solid #1a3c2a;">
                 <div>
                     <p style="font-size: 11px; color: #7a8f86; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin: 0 0 5px;">👤 Cliente</p>
                     <p style="font-size: 18px; font-weight: 700; color: #1a3c2a; margin: 0;">${cliente ? cliente.nome : 'N/A'}</p>
                     ${cliente && cliente.endereco ? `<p style="font-size: 14px; color: #4a6b57; margin: 3px 0 0;">📍 ${cliente.endereco}</p>` : ''}
                     ${cliente && cliente.cnpj ? `<p style="font-size: 12px; color: #7a8f86; margin: 2px 0 0;">📄 ${cliente.cnpj}</p>` : ''}
+                    <p style="font-size: 13px; color: #4a6b57; margin: 3px 0 0;">🚗 <strong>${orcamento.veiculo || '-'}</strong></p>
+                    <p style="font-size: 13px; color: #4a6b57; margin: 2px 0 0;">🔢 Placa: <strong>${orcamento.placa || '-'}</strong></p>
                 </div>
                 <div style="text-align: right;">
                     <p style="font-size: 11px; color: #7a8f86; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin: 0 0 5px;">📞 Contato</p>
@@ -669,6 +706,8 @@
                     <p style="font-size: 11px; color: #7a8f86; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin: 0 0 8px;">📋 Observações</p>
                     <p style="font-size: 13px; color: #2d3e35; margin: 0; line-height: 1.8;">
                         • Todo serviço é iniciado com <strong>50% de sinal</strong>.<br>
+                        • Prazo de entrega: 5 dias úteis após aprovação.<br>
+                        • Garantia de 90 dias sobre os serviços realizados.<br>
                         • Orçamento válido por 15 dias.
                     </p>
                 </div>
@@ -714,7 +753,6 @@
         
         document.body.appendChild(container);
         
-        // Gerar PDF diretamente sem esperar carregar imagem (já está em base64)
         html2canvas(container, {
             scale: 2,
             useCORS: true,
@@ -771,7 +809,6 @@
     });
 
     // ===== INICIALIZAÇÃO =====
-    // Carregar a logo primeiro
     carregarLogo().then(() => {
         loadFromStorage();
         carregarClientesSelect();

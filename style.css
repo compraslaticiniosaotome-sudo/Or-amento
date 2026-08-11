@@ -856,3 +856,24 @@ body {
         transform: scale(0.95);
     }
 }
+
+/* ===== ESTILOS PARA VEÍCULO E PLACA ===== */
+.veiculo-placa-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+@media (max-width: 768px) {
+    .veiculo-placa-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Destaque para placa na lista */
+.orcamentos-table td:nth-child(4) {
+    font-weight: 600;
+    color: #1a3c2a;
+    letter-spacing: 1px;
+}
