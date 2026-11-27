@@ -706,7 +706,6 @@
                     <p style="font-size: 11px; color: #7a8f86; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin: 0 0 8px;">📋 Observações</p>
                     <p style="font-size: 13px; color: #2d3e35; margin: 0; line-height: 1.8;">
                         • Todo serviço é iniciado com <strong>50% de sinal</strong>.<br>
-                        • Prazo de entrega: 5 dias úteis após aprovação.<br>
                         • Garantia de 90 dias sobre os serviços realizados.<br>
                         • Orçamento válido por 15 dias.
                     </p>
